@@ -304,6 +304,77 @@ const AD_PLATFORMS = [
         }
     },
     {
+        name: "Adsgram",
+        show: () => {
+            return new Promise((resolve, reject) => {
+                try {
+                    if (typeof window.Adsgram === "undefined") {
+                        reject("Adsgram SDK not loaded");
+                        return;
+                    }
+
+                    if (!window.adsgramController) {
+                        window.adsgramController = window.Adsgram.init({
+                            blockId: "67051"
+                        });
+                    }
+
+                    let resolved = false;
+                    const controller = window.adsgramController;
+
+                    const cleanup = () => {
+                        try {
+                            controller.removeEventListener?.("onReward", onReward);
+                            controller.removeEventListener?.("onError", onError);
+                            controller.removeEventListener?.("onSkip", onSkip);
+                        } catch(e) {}
+                    };
+
+                    const onReward = () => {
+                        if (resolved) return;
+                        resolved = true;
+                        cleanup();
+                        console.log("✅ Adsgram reward earned");
+                        resolve();
+                    };
+
+                    const onError = (err) => {
+                        if (resolved) return;
+                        resolved = true;
+                        cleanup();
+                        console.log("❌ Adsgram error:", err);
+                        reject(err || "Adsgram ad failed");
+                    };
+
+                    const onSkip = () => {
+                        if (resolved) return;
+                        resolved = true;
+                        cleanup();
+                        console.log("❌ Adsgram ad skipped by user");
+                        reject("Ad skipped by user");
+                    };
+
+                    controller.addEventListener("onReward", onReward);
+                    controller.addEventListener("onError", onError);
+                    controller.addEventListener("onSkip", onSkip);
+
+                    setTimeout(() => {
+                        if (!resolved) {
+                            resolved = true;
+                            cleanup();
+                            reject("Adsgram timeout");
+                        }
+                    }, 20000);
+
+                    controller.show().catch(onError);
+
+                } catch (e) {
+                    reject("Adsgram error: " + e.message);
+                }
+            });
+        }
+    },
+    {
         name: "GigaPub",
         show: () => {
             if (typeof window.showGiga === "function") {
@@ -349,6 +420,17 @@ function initAdPlatforms() {
             console.log("✅ Adexium initialized");
         } catch(e) {
             console.error("Adexium init error:", e);
+        }
+    }
+    
+    if (typeof window.Adsgram !== "undefined" && !window.adsgramController) {
+        try {
+            window.adsgramController = window.Adsgram.init({
+                blockId: "67051"
+            });
+            console.log("✅ Adsgram controller initialized");
+        } catch(e) {
+            console.error("Adsgram init error:", e);
         }
     }
     
