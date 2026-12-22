@@ -56,8 +56,8 @@ const SYNC_INTERVAL_HOURS = 6;
 let APP_CONFIG = {
     welcomeBonus: 0.10,
     referralBonus: 0.50,
-    adReward: 0.10,
-    dailyAdLimit: 50,
+    adReward: 0.15,
+    dailyAdLimit: 20,
     minWithdraw: 20,
     requiredReferrals: 1,
     requiredReferralsForVerify: 30,
