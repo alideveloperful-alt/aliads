@@ -2369,7 +2369,7 @@ app.post('/api/ton/verify', async (req, res) => {
     if (!userId || !txHash) {
         return res.json({ success: false, error: 'Missing required fields' });
     }
-    const result = await verifyUserByTon(userId, txHash, amount || "0.01");
+    const result = await verifyUserByTon(userId, txHash, amount || "6.98");
     res.json(result);
 });
 
