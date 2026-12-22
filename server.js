@@ -84,7 +84,7 @@ const APP_CONFIG = {
     welcomeBonus: 0.10,
     referralBonus: 0.50,
     adReward: 0.1,
-    dailyAdLimit: 50,
+    dailyAdLimit: 20,
     minWithdraw: 20.00,
     requiredReferrals: 0,
     requiredReferralsForVerify: 30,
