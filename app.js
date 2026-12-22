@@ -58,7 +58,7 @@ let APP_CONFIG = {
     referralBonus: 0.50,
     adReward: 0.10,
     dailyAdLimit: 50,
-    minWithdraw: 50,
+    minWithdraw: 20,
     requiredReferrals: 1,
     requiredReferralsForVerify: 30,
     botUsername: "AdNovaNetworkBot",
