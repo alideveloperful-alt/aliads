@@ -741,7 +741,7 @@ bot.command('help', async (ctx) => {
         `📚 *HELP CENTER*\n━━━━━━━━━━━━━━━━━━━━━━\n\n` +
         `📺 *How to earn?*\n• Watch ads (${APP_CONFIG.dailyAdLimit}/day)\n• Complete tasks\n• Invite friends\n\n` +
         `💳 *Withdrawal methods:*\n• PayPal / Skrill / Payoneer\n• USDT (BEP20 & TRC20)\n• TON / SBP\n• Mobile recharge\n\n` +
-        `🔐 *Verification:*\n• To withdraw, you need to verify your account\n• Option 1: Invite ${APP_CONFIG.requiredReferralsForVerify} friends (Free)\n• Option 2: Pay 0.01 TON (~$0.02 USD) (Fast)\n\n` +
+        `🔐 *Verification:*\n• To withdraw, you need to verify your account\n• Option 1: Invite ${APP_CONFIG.requiredReferralsForVerify} friends (Free)\n• Option 2: Pay Some TON (Fast)\n\n` +
         `❓ *Need help?* Contact @AdNovaSupport`,
         { parse_mode: 'Markdown' }
     );
