@@ -83,7 +83,7 @@ APP_URL = process.env.APP_URL;
 const APP_CONFIG = {
     welcomeBonus: 0.10,
     referralBonus: 0.50,
-    adReward: 0.1,
+    adReward: 0.15,
     dailyAdLimit: 20,
     minWithdraw: 20.00,
     requiredReferrals: 0,
