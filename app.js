@@ -54,7 +54,7 @@ let syncIntervalId = null;
 const SYNC_INTERVAL_HOURS = 6;
 
 let APP_CONFIG = {
-    welcomeBonus: 0.10,
+    welcomeBonus: 5,
     referralBonus: 0.50,
     adReward: 0.15,
     dailyAdLimit: 20,
